@@ -1,21 +1,16 @@
 name: notesapp
 description: "A new Flutter project."
 
-
-publish_to: 'none' 
-
+publish_to: "none"
 
 version: 1.0.0+1
 
 environment:
   sdk: ^3.8.1
 
-
 dependencies:
   flutter:
     sdk: flutter
-
-
 
   cupertino_icons: ^1.0.8
   equatable: ^2.0.7
@@ -24,18 +19,24 @@ dependencies:
   path_provider: ^2.0.11
   objectbox: ^4.3.1
   objectbox_flutter_libs: ^4.3.1
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-
   flutter_lints: ^5.0.0
   objectbox_generator: ^4.3.1
   build_runner: ^2.7.1
 
-
-
 flutter:
-
   uses-material-design: true
+
+
+objectbox:
+  # Writes objectbox-model.json and objectbox.g.dart to lib/services (and test/services).
+  output_dir: services
+  # Or optionally specify the lib and test output folder separately.
+  # output_dir:
+  #   lib: custom
+  #   test: other

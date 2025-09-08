@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:notesapp/home/Home.dart';
+import 'package:notesapp/services/objectbox.dart';
 
 class Welcome extends StatelessWidget {
-  const Welcome({super.key});
+  const Welcome({super.key, required this.objectBox});
+
+  final ObjectBox objectBox;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,9 @@ class Welcome extends StatelessWidget {
               onPressed: () {
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => NotesHome()),
+                  MaterialPageRoute(
+                    builder: (context) => NotesHome(objectBox: objectBox),
+                  ),
                 );
               },
               child: Text("Continue"),

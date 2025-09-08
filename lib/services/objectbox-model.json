@@ -4,43 +4,43 @@
   "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
   "entities": [
     {
-      "id": "1:8767918016237093780",
-      "lastPropertyId": "7:4161892347413018463",
+      "id": "1:6616650189541209028",
+      "lastPropertyId": "7:6708736958705603951",
       "name": "NoteModel",
       "properties": [
         {
-          "id": "1:5177778221219815670",
-          "name": "noteId",
+          "id": "1:652857507287722844",
+          "name": "id",
           "type": 6,
           "flags": 1
         },
         {
-          "id": "2:5202729621550214113",
-          "name": "id",
+          "id": "2:3632683340907241641",
+          "name": "noteId",
           "type": 6
         },
         {
-          "id": "3:4962256576705889581",
+          "id": "3:9028652993265195631",
           "name": "title",
           "type": 9
         },
         {
-          "id": "4:2749100135815253871",
+          "id": "4:8981247167884807599",
           "name": "subtitles",
           "type": 9
         },
         {
-          "id": "5:2030608910671428970",
+          "id": "5:418305806959766168",
           "name": "text",
           "type": 9
         },
         {
-          "id": "6:3410959300424601881",
+          "id": "6:6634758989309838994",
           "name": "comment",
           "type": 9
         },
         {
-          "id": "7:4161892347413018463",
+          "id": "7:6708736958705603951",
           "name": "date",
           "type": 10
         }
@@ -48,7 +48,7 @@
       "relations": []
     }
   ],
-  "lastEntityId": "1:8767918016237093780",
+  "lastEntityId": "1:6616650189541209028",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",

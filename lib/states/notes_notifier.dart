@@ -5,27 +5,42 @@
 
 import 'package:flutter/material.dart';
 import 'package:notesapp/models/note_model.dart';
+import 'package:notesapp/services/objectbox.dart';
 
-class NotesNotifier extends ChangeNotifier {
-  final List<NoteModel> _note = [];
+// class NotesNotifier extends ChangeNotifier {
+//   final List<NoteModel> _note = [];
 
-  List<NoteModel> get note => _note;
+//   List<NoteModel> get note => _note;
 
-  void addNote(NoteModel note) {
-    _note.add(note);
-    notifyListeners();
-  }
+//   final Stream<List<NoteModel>> _noteStream = Stream.empty();
 
-  void deleteNote(NoteModel note) {
-    _note.remove(note);
-    notifyListeners();
-  }
+//   Stream<List<NoteModel>> get noteStream => _noteStream;
 
-  void updateNote(NoteModel updatedNote) {
-    final index = _note.indexWhere((note) => note.id == updatedNote.id);
-    if (index != -1) {
-      _note[index] = updatedNote;
-      notifyListeners();
-    }
-  }
-}
+//   NoteModel getNoteById(int id) {
+//     return _note.firstWhere((note) => note.id == id);
+//   }
+
+//   init() async {
+//   final objectBox = await ObjectBox.create();
+//   // Load initial notes from ObjectBox
+//   _noteStream.addAll(await objectBox.getNotes());
+// }
+
+//   void addNote(NoteModel note) {
+//     _noteStream.add(note);
+//     notifyListeners();
+//   }
+
+//   void deleteNote(NoteModel note) {
+//     _note.remove(note);
+//     notifyListeners();
+//   }
+
+//   void updateNote(NoteModel updatedNote) {
+//     final index = _note.indexWhere((note) => note.id == updatedNote.id);
+//     if (index != -1) {
+//       _note[index] = updatedNote;
+//       notifyListeners();
+//     }
+//   }
+// }

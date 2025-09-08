@@ -14,55 +14,55 @@ import 'package:objectbox/internal.dart'
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
 
-import 'models/note_model.dart';
+import '../models/note_model.dart';
 
 export 'package:objectbox/objectbox.dart'; // so that callers only have to import this file
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(1, 8767918016237093780),
+    id: const obx_int.IdUid(1, 6616650189541209028),
     name: 'NoteModel',
-    lastPropertyId: const obx_int.IdUid(7, 4161892347413018463),
+    lastPropertyId: const obx_int.IdUid(7, 6708736958705603951),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 5177778221219815670),
-        name: 'noteId',
+        id: const obx_int.IdUid(1, 652857507287722844),
+        name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 5202729621550214113),
-        name: 'id',
+        id: const obx_int.IdUid(2, 3632683340907241641),
+        name: 'noteId',
         type: 6,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 4962256576705889581),
+        id: const obx_int.IdUid(3, 9028652993265195631),
         name: 'title',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 2749100135815253871),
+        id: const obx_int.IdUid(4, 8981247167884807599),
         name: 'subtitles',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 2030608910671428970),
+        id: const obx_int.IdUid(5, 418305806959766168),
         name: 'text',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(6, 3410959300424601881),
+        id: const obx_int.IdUid(6, 6634758989309838994),
         name: 'comment',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(7, 4161892347413018463),
+        id: const obx_int.IdUid(7, 6708736958705603951),
         name: 'date',
         type: 10,
         flags: 0,
@@ -111,7 +111,7 @@ Future<obx.Store> openStore({
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(1, 8767918016237093780),
+    lastEntityId: const obx_int.IdUid(1, 6616650189541209028),
     lastIndexId: const obx_int.IdUid(0, 0),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
@@ -129,9 +129,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
       model: _entities[0],
       toOneRelations: (NoteModel object) => [],
       toManyRelations: (NoteModel object) => {},
-      getId: (NoteModel object) => object.noteId,
+      getId: (NoteModel object) => object.id,
       setId: (NoteModel object, int id) {
-        object.noteId = id;
+        object.id = id;
       },
       objectToFB: (NoteModel object, fb.Builder fbb) {
         final titleOffset = fbb.writeString(object.title);
@@ -141,15 +141,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
             ? null
             : fbb.writeString(object.comment!);
         fbb.startTable(8);
-        fbb.addInt64(0, object.noteId);
-        fbb.addInt64(1, object.id);
+        fbb.addInt64(0, object.id);
+        fbb.addInt64(1, object.noteId);
         fbb.addOffset(2, titleOffset);
         fbb.addOffset(3, subtitlesOffset);
         fbb.addOffset(4, textOffset);
         fbb.addOffset(5, commentOffset);
         fbb.addInt64(6, object.date.millisecondsSinceEpoch);
         fbb.finish(fbb.endTable());
-        return object.noteId;
+        return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
         final buffer = fb.BufferContext(fbData);
@@ -163,31 +163,33 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final idParam = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
-          6,
+          4,
           0,
         );
         final noteIdParam = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
-          4,
+          6,
           0,
         );
-        final object =
-            NoteModel(
-                title: titleParam,
-                subtitles: subtitlesParam,
-                id: idParam,
-                noteId: noteIdParam,
-              )
-              ..text = const fb.StringReader(
-                asciiOptimization: true,
-              ).vTableGet(buffer, rootOffset, 12, '')
-              ..comment = const fb.StringReader(
-                asciiOptimization: true,
-              ).vTableGetNullable(buffer, rootOffset, 14)
-              ..date = DateTime.fromMillisecondsSinceEpoch(
-                const fb.Int64Reader().vTableGet(buffer, rootOffset, 16, 0),
-              );
+        final textParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGet(buffer, rootOffset, 12, '');
+        final commentParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 14);
+        final dateParam = DateTime.fromMillisecondsSinceEpoch(
+          const fb.Int64Reader().vTableGet(buffer, rootOffset, 16, 0),
+        );
+        final object = NoteModel(
+          title: titleParam,
+          subtitles: subtitlesParam,
+          id: idParam,
+          noteId: noteIdParam,
+          text: textParam,
+          comment: commentParam,
+          date: dateParam,
+        );
 
         return object;
       },
@@ -199,13 +201,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
 
 /// [NoteModel] entity fields to define ObjectBox queries.
 class NoteModel_ {
-  /// See [NoteModel.noteId].
-  static final noteId = obx.QueryIntegerProperty<NoteModel>(
+  /// See [NoteModel.id].
+  static final id = obx.QueryIntegerProperty<NoteModel>(
     _entities[0].properties[0],
   );
 
-  /// See [NoteModel.id].
-  static final id = obx.QueryIntegerProperty<NoteModel>(
+  /// See [NoteModel.noteId].
+  static final noteId = obx.QueryIntegerProperty<NoteModel>(
     _entities[0].properties[1],
   );
 

@@ -46,18 +46,18 @@ class _AddNotesScreenState extends State<AddNotesScreen> {
 
       floatingActionButton: OutlinedButton(
         onPressed: () {
-          var mynote = NoteModel(
-            title: headingcontroller.value.text,
-            subtitles: bodycontroller.value.text,
-            id: unique.Uuid().v4(),
-          );
+          // var mynote = NoteModel(
+          //   title: headingcontroller.value.text,
+          //   subtitles: bodycontroller.value.text,
+          //   id: unique.Uuid().v4(),
+          // );
 
-          context.read<NotesNotifier>().addNote(mynote);
+          // context.read<NotesNotifier>().addNote(mynote);
 
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => NotesHome()),
-          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => NotesHome()),
+          // );
 
           ScaffoldMessenger.of(
             context,
