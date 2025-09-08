@@ -28,7 +28,48 @@ class _NotesHomeState extends State<NotesHome> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => Editnotes(note: notes[index])),
+                MaterialPageRoute(
+                  builder: (context) => Editnotes(note: notes[index]),
+                ),
+              );
+            },
+
+            onLongPress: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return AlertDialog(
+                    title: Text("Delete Note"),
+                    content: Text(
+                      "Are you sure you want to delete this note?\n\n${notes[index].title}",
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: Text("Cancel"),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          context.read<NotesNotifier>().deleteNote(
+                            notes[index],
+                          );
+
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(SnackBar(content: Text("Deleted")));
+
+                          Navigator.of(context).pop();
+                        },
+                        child: Text(
+                          "Delete",
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               );
             },
           );

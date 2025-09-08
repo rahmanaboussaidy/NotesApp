@@ -3,7 +3,6 @@ import 'package:notesapp/home/Home.dart';
 import 'package:notesapp/models/note_model.dart';
 import 'package:notesapp/states/notes_notifier.dart';
 import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart' as unique;
 
 class Editnotes extends StatefulWidget {
   const Editnotes({super.key, required this.note});
@@ -49,13 +48,6 @@ class _EditnotesState extends State<Editnotes> {
             newTitle: editTitleController.value.text,
             newSubtitles: editSubtitleController.value.text,
           );
-
-          
-          // NoteModel(
-          //   title: editTitleController.value.text,
-          //   subtitles: editSubtitleController.value.text,
-          //   id: unique.Uuid().v4(),
-          // );
 
           Navigator.push(
             context,

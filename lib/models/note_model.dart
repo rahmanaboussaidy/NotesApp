@@ -13,9 +13,9 @@ class NoteModel extends Equatable {
 
   NoteModel copyWith({String? newId, String? newTitle, String? newSubtitles}) {
     return NoteModel(
-      title: newTitle ?? this.title,
-      subtitles: newSubtitles ?? this.subtitles,
-      id: newId ?? this.id,
+      title: newTitle ?? title,
+      subtitles: newSubtitles ?? subtitles,
+      id: newId ?? id,
     );
   }
 
