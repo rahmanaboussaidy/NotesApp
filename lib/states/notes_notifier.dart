@@ -4,43 +4,55 @@
 // A pure function which changes the data
 
 import 'package:flutter/material.dart';
+import 'package:notesapp/Repository/note_repository.dart';
 import 'package:notesapp/models/note_model.dart';
+import 'package:notesapp/services/note_service.dart';
 import 'package:notesapp/services/objectbox.dart';
 
-// class NotesNotifier extends ChangeNotifier {
-//   final List<NoteModel> _note = [];
+class NotesNotifier extends ChangeNotifier {
+  final NoteService _noteService;
+  List<NoteModel> _notes = [];
+  bool _isLoading = false;
 
-//   List<NoteModel> get note => _note;
+  List<NoteModel> get notes => _notes;
+  bool get isLoading => _isLoading;
 
-//   final Stream<List<NoteModel>> _noteStream = Stream.empty();
+  NotesNotifier(this._noteService) {
+    _loadNotes();
+  }
 
-//   Stream<List<NoteModel>> get noteStream => _noteStream;
+  void _loadNotes() {
+    _noteService.getNotes().listen((notes) {
+      _notes = notes;
+      notifyListeners();
+    });
+  }
 
-//   NoteModel getNoteById(int id) {
-//     return _note.firstWhere((note) => note.id == id);
-//   }
+  Future<void> addNote(String text) async {
+    _isLoading = true;
+    notifyListeners();
 
-//   init() async {
-//   final objectBox = await ObjectBox.create();
-//   // Load initial notes from ObjectBox
-//   _noteStream.addAll(await objectBox.getNotes());
-// }
+    final note = NoteModel(
+      text: text,
+      date: DateTime.now(),
+      title: '',
+      subtitles: '',
+    );
+    Future.delayed(Duration(seconds: 5), () async {
+      await _noteService.createNote(note);
+    });
 
-//   void addNote(NoteModel note) {
-//     _noteStream.add(note);
-//     notifyListeners();
-//   }
+    _isLoading = false;
+    notifyListeners();
+  }
 
-//   void deleteNote(NoteModel note) {
-//     _note.remove(note);
-//     notifyListeners();
-//   }
+  Future<void> deleteNote(int id) async {
+    _isLoading = true;
+    notifyListeners();
 
-//   void updateNote(NoteModel updatedNote) {
-//     final index = _note.indexWhere((note) => note.id == updatedNote.id);
-//     if (index != -1) {
-//       _note[index] = updatedNote;
-//       notifyListeners();
-//     }
-//   }
-// }
+    await _noteService.deleteNote();
+
+    _isLoading = false;
+    notifyListeners();
+  }
+}

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:notesapp/Repository/note_repository.dart';
 import 'package:notesapp/Welcome/Welcome.dart';
+import 'package:notesapp/services/note_service.dart';
 import 'package:notesapp/services/objectbox.dart';
 import 'package:notesapp/states/notes_notifier.dart';
 import 'package:provider/provider.dart';
@@ -12,18 +14,15 @@ void main() async {
   objectbox = await ObjectBox.create();
 
   runApp(
-    // ChangeNotifierProvider(
-    //   create: (context) => NotesNotifier(),
-    //   child: NotesApp(),
-    // ),
-    NotesApp(objectBox: objectbox),
+    ChangeNotifierProvider(
+      create: (context) => NotesNotifier(NoteService(objectbox)),
+      child: NotesApp(),
+    ),
   );
 }
 
 class NotesApp extends StatelessWidget {
-  const NotesApp({super.key, required this.objectBox});
-
-  final ObjectBox objectBox;
+  const NotesApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,7 @@ class NotesApp extends StatelessWidget {
       title: 'NotesApp',
       theme: ThemeData(colorSchemeSeed: Colors.blue),
 
-      home: Welcome(objectBox: objectbox),
+      home: Welcome(),
     );
   }
 }

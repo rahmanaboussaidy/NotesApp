@@ -20,61 +20,23 @@ class ObjectBox {
     _noteBox = Box<NoteModel>(_store);
 
     // Add some demo data if the box is empty.
-    if (_noteBox.isEmpty()) {
-      _putDemoData();
-    }
+    // if (_noteBox.isEmpty()) {
+    //   _putDemoData();
+    // }
   }
 
   /// Create an instance of ObjectBox to use throughout the app.
   static Future<ObjectBox> create() async {
-    // Note: setting a unique directory is recommended if running on desktop
-    // platforms. If none is specified, the default directory is created in the
-    // users documents directory, which will not be unique between apps.
-    // On mobile this is typically fine, as each app has its own directory
-    // structure.
-
-    // Note: set macosApplicationGroup for sandboxed macOS applications, see the
-    // info boxes at https://docs.objectbox.io/getting-started for details.
-
-    // Future<Store> openStore() {...} is defined in the generated objectbox.g.dart
+    //store >box
+    //
     final store = await openStore(
       directory: p.join(
         (await getApplicationDocumentsDirectory()).path,
-        "obx-demo",
+        "notesapp-demo",
       ),
       macosApplicationGroup: "objectbox.demo",
     );
     return ObjectBox._create(store);
-  }
-
-  void _putDemoData() {
-    final demoNotes = [
-      NoteModel(
-        title: 'Quickly add a note by writing text and pressing Enter',
-        subtitles: '',
-        id: 0,
-        noteId: 0,
-        text: '',
-        date: DateTime.now(),
-      ),
-      NoteModel(
-        title: 'Delete notes by tapping on one',
-        subtitles: '',
-        id: 0,
-        noteId: 0,
-        text: '',
-        date: DateTime.now(),
-      ),
-      NoteModel(
-        title: 'Write a demo app for ObjectBox',
-        subtitles: '',
-        id: 0,
-        noteId: 0,
-        text: '',
-        date: DateTime.now(),
-      ),
-    ];
-    _noteBox.putManyAsync(demoNotes);
   }
 
   Stream<List<NoteModel>> getNotes() {

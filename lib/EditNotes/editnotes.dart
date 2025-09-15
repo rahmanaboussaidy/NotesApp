@@ -62,12 +62,12 @@ class _EditnotesState extends State<Editnotes> {
             newSubtitles: editSubtitleController.value.text,
           );
 
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => NotesHome(objectBox: widget.objectBox),
-            ),
-          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => NotesHome(objectBox: widget.objectBox),
+          //   ),
+          // );
           _addNote();
 
           // context.read<NotesNotifier>().updateNote(myedit);
