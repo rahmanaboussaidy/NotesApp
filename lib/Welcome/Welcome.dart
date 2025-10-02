@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:notesapp/home/Home.dart';
-import 'package:notesapp/services/objectbox.dart';
 
 class Welcome extends StatelessWidget {
   const Welcome({super.key});

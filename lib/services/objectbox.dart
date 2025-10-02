@@ -61,7 +61,7 @@ class ObjectBox {
   /// For this example only a single object is put which would also be fine if
   /// done using [Box.put].
   Future<void> addNote(String text) =>
-      _noteBox.putAsync(NoteModel(text: text, title: '', subtitles: ''));
+      _noteBox.putAsync(NoteModel(text: text, title: '', subtitles: '',userId: 0));
 
   Future<void> removeNote(int id) => _noteBox.removeAsync(id);
 }

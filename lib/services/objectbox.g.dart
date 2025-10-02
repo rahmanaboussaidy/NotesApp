@@ -189,6 +189,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
           text: textParam,
           comment: commentParam,
           date: dateParam,
+          userId: idParam
         );
 
         return object;

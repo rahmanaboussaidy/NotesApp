@@ -10,11 +10,14 @@ class NoteModel extends Equatable {
   final String subtitles;
   String text;
   String? comment;
+  int userId;
+
 
   /// Note: Stored in milliseconds without time zone info.
   DateTime date;
 
   NoteModel({
+    this.userId = 0,
     required this.title,
     required this.subtitles,
     this.id = 0,
@@ -27,6 +30,7 @@ class NoteModel extends Equatable {
   String get dateFormat => DateFormat('dd.MM.yyyy hh:mm:ss').format(date);
 
   NoteModel copyWith({
+    int? userId,
     int? newId,
     String? newTitle,
     String? newSubtitles,
@@ -47,5 +51,6 @@ class NoteModel extends Equatable {
   }
 
   @override
-  List<Object?> get props => [title, subtitles, noteId, text, comment, date];
+  List<Object?> get props => [userId, title, subtitles, noteId, text, comment, date];
+  
 }

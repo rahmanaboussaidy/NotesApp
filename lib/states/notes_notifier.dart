@@ -3,6 +3,16 @@
 // create a getter for those variables
 // A pure function which changes the data
 
+/*
+1. used to connect and controll UI and Logic
+2. create a class extend change-notifier
+3, data to be consumed in UI is variables
+  a. varieble are private and used to populate data
+  b. they should have getters which are accesible through consumer widget
+
+4. pure functions and after comiting a task use notify listeners
+*/ 
+
 import 'package:flutter/material.dart';
 import 'package:notesapp/Repository/note_repository.dart';
 import 'package:notesapp/models/note_model.dart';
@@ -22,8 +32,11 @@ class NotesNotifier extends ChangeNotifier {
   }
 
   void _loadNotes() {
+    _isLoading = true;
+    notifyListeners();
     _noteService.getNotes().listen((notes) {
       _notes = notes;
+      _isLoading = false;
       notifyListeners();
     });
   }
@@ -36,7 +49,8 @@ class NotesNotifier extends ChangeNotifier {
       text: text,
       date: DateTime.now(),
       title: '',
-      subtitles: '',
+      subtitles: '', 
+      userId: 0,
     );
     Future.delayed(Duration(seconds: 5), () async {
       await _noteService.createNote(note);
@@ -56,3 +70,14 @@ class NotesNotifier extends ChangeNotifier {
     notifyListeners();
   }
 }
+
+
+/*
+1. used to connect and controll UI and Logic
+2. create a class extend change-notifier
+3, data to be consumed in UI is variables
+  a. varieble are private and used to populate data
+  b. they should have getters which are accesible through consumer widget
+
+4. pure functions and after comiting a task use notify listeners
+*/ 
